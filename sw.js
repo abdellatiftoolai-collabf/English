@@ -1,6 +1,6 @@
 // Offline support. App files: network first (so updates arrive), cache as fallback.
 // Audio: cache first (saved when played or with "Download all").
-const SHELL = "ssbg-shell-v2";
+const SHELL = "ssbg-shell-v3";
 const AUDIO = "ssbg-audio-v1";
 const FILES = ["./", "index.html", "data.json", "manifest.webmanifest",
   "fonts/nunito.woff2", "fonts/literata.woff2", "fonts/naskh.woff2",
@@ -32,7 +32,7 @@ self.addEventListener("fetch", e => {
   }
   e.respondWith((async () => {
     try {
-      const res = await fetch(req, { cache: "no-cache" });
+      const res = await fetch(req.mode === "navigate" ? req.url : req, { cache: "no-cache" });
       if (res.ok && res.status === 200) (await caches.open(SHELL)).put(req, res.clone());
       return res;
     } catch (err) {
