@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Small Stories, Big Goals</title>
-<meta name="claude:search" content="An English learning app with 105 short graded stories from beginner A0 to upper-intermediate B2. Each story plays with audio and highlights the sentence being read, so the learner can listen line by line, tap a sentence to repeat it, change the speed, and see Arabic translations of new words. It works like a graded reader or audiobook player with comprehension questions and progress tracking.">
+<meta name="description" content="105 graded English stories (A0–B2) with audio, shadowing, retelling, phrase review and a speaking diary.">
 <meta name="theme-color" content="#134e6f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -16,118 +16,241 @@
 @font-face{font-family:Nunito;src:url(fonts/nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
 @font-face{font-family:Literata;src:url(fonts/literata.woff2) format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:'Noto Naskh Arabic';src:url(fonts/naskh.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(#f6f4ef,#0f1720);--card:light-dark(#fff,#18222d);--ink:light-dark(#1d2732,#e9eef3);--mut:light-dark(#6b7682,#93a0ad);--line:light-dark(#e6e2d9,#26323e);--hi:light-dark(#fff1c2,#4a3d12);--c:#2F6FD6;--soft:light-dark(#e8effc,#1b2a44)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ef,#0f1720);--card:light-dark(#fff,#18222d);--ink:light-dark(#1d2732,#e9eef3);--mut:light-dark(#6b7682,#93a0ad);--line:light-dark(#e6e2d9,#26323e);--hi:light-dark(#fff1c2,#4a3d12);--c:#2F6FD6;--soft:light-dark(#e8effc,#1b2a44);--navy:#134e6f;--gold:#ffd25e;--red:#e5484d;--ok:#2E9E6B}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-button:focus-visible,a:focus-visible{outline:3px solid var(--c);outline-offset:2px;border-radius:8px}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid var(--c);outline-offset:2px;border-radius:10px}
 [dir=rtl],.ar{font-family:'Noto Naskh Arabic',serif}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px}
 .hide{display:none!important}
+h2.sec{font:900 22px/1.2 Nunito;margin:22px 0 4px}
+.sub{color:var(--mut);margin:0 0 14px;font-size:14px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;margin:12px 0}
+.btn{min-height:48px;padding:0 20px;border-radius:14px;font-weight:900;background:var(--c);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.ghost{background:var(--soft);color:var(--c)}
+.btn.line{background:none;border:1.5px solid var(--line);color:var(--ink)}
+.btn.rec{background:var(--red)}
+.btn.wide{width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tip{background:light-dark(#fff8e6,#2d2613);border-radius:14px;padding:10px 14px;font-size:14px;margin:12px 0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
+<!-- ===================== TODAY ===================== -->
 <style>
-#home header{background:#134e6f;color:#fff;padding:28px 0 22px}
-#home h1{font:900 34px/1.05 Nunito;margin:0}
-#home .sub{opacity:.85;margin:6px 0 0;font-size:15px}
-#home .stats{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-#home .stat{background:rgba(255,255,255,.12);border-radius:14px;padding:8px 14px;font-size:13px}
-#home .stat b{display:block;font-size:22px;font-weight:900}
-.prog{height:6px;background:rgba(255,255,255,.18);border-radius:9px;margin-top:16px;overflow:hidden}
-.prog i{display:block;height:100%;background:#ffd25e;border-radius:9px;width:0}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 16px;max-width:720px;margin:0 auto;position:sticky;top:0;background:var(--bg);z-index:5;scrollbar-width:none}
-.tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:30px;font-weight:900;background:var(--card);border:1.5px solid var(--line)}
+.hero{background:var(--navy);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 0 22px}
+.hero h1{font:900 30px/1.05 Nunito;margin:0}
+.hero .date{opacity:.8;font-size:14px;margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.stat{background:rgba(255,255,255,.12);border-radius:14px;padding:8px 10px;font-size:12px;line-height:1.25}
+.stat b{display:block;font-size:20px;font-weight:900}
+.plan{display:grid;gap:10px;margin-top:8px}
+.step{display:flex;align-items:center;gap:14px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;text-align:left;width:100%;min-height:72px}
+.step .ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:20px;background:var(--soft);color:var(--c);font-weight:900}
+.step.done .ic{background:var(--ok);color:#fff}
+.step .t{flex:1;font-weight:800;line-height:1.3}
+.step .t small{display:block;font-weight:600;color:var(--mut);font-size:13px}
+.step .min{font-size:12px;color:var(--mut);font-weight:800}
+.ring{display:flex;align-items:center;gap:12px;margin:16px 0 0}
+.ring .bar{flex:1;height:10px;background:rgba(255,255,255,.18);border-radius:9px;overflow:hidden}
+.ring .bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:9px;transition:width .4s}
+.off{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.off .t{flex:1 1 180px;font-size:14px;line-height:1.35}.off b{display:block;font-size:15px}
+.offbar{flex-basis:100%;height:6px;background:var(--line);border-radius:9px;overflow:hidden}.offbar i{display:block;height:100%;width:0;background:var(--c)}
+</style>
+<section id="vToday" class="view">
+  <div class="hero"><div class="wrap">
+    <h1>Today</h1><div class="date" id="tDate"></div>
+    <div class="stats">
+      <div class="stat"><b id="sStreak">0</b>day streak</div>
+      <div class="stat"><b id="sDone">0</b>stories</div>
+      <div class="stat"><b id="sPh">0</b>phrases</div>
+      <div class="stat"><b id="sMin">0</b>min spoken</div>
+    </div>
+    <div class="ring"><div class="bar"><i id="planBar"></i></div><b id="planTxt">0/5</b></div>
+  </div></div>
+  <div class="wrap">
+    <h2 class="sec">Your 25-minute plan</h2>
+    <p class="sub ar" dir="rtl">خطة اليوم: راجع، استمع، ردّد، أعِد القصة، ثم تكلّم.</p>
+    <div class="plan" id="plan"></div>
+    <div class="tip" dir="rtl"><b>قاعدة اليوم:</b> لا تتوقف لتصحيح أخطائك وأنت تتكلم. الهدف هو الاستمرار، والدقة تأتي لاحقاً.</div>
+    <div class="card off" id="off">
+      <div class="t"><b id="offTitle">Use without internet</b><span class="ar" dir="rtl" id="offAr">نزّل كل القصص والأصوات على هاتفك مرة واحدة</span></div>
+      <button class="btn" id="offBtn">Download all · 80 MB</button>
+      <div class="offbar hide" id="offBar"><i id="offI"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STORIES ===================== -->
+<style>
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;max-width:720px;margin:0 auto;position:sticky;top:0;background:var(--bg);z-index:5;scrollbar-width:none}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:30px;font-weight:900;background:var(--card);border:1.5px solid var(--line);font-size:15px}
 .tabs button[aria-pressed=true]{background:var(--lc);color:#fff;border-color:var(--lc)}
-.lvinfo{margin:2px 0 12px;color:var(--mut);font-size:14px}
-.list{display:grid;gap:10px;padding-bottom:40px}
-.off{margin-top:16px;background:rgba(255,255,255,.1);border-radius:16px;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.offt{flex:1 1 180px;font-size:14px;line-height:1.35}.offt b{display:block;font-size:15px}.offt .ar{opacity:.85;font-size:13px}
-#offBtn{min-height:44px;padding:0 16px;border-radius:30px;background:#ffd25e;color:#1d2732;font-weight:900}
-#offBtn:disabled{opacity:.7}
-.offbar{flex-basis:100%;height:6px;background:rgba(255,255,255,.18);border-radius:9px;overflow:hidden}.offbar i{display:block;height:100%;width:0;background:#ffd25e}
+.list{display:grid;gap:10px;padding-bottom:20px}
 .item{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:16px;padding:12px 14px;text-align:left;border:1.5px solid var(--line);min-height:64px;width:100%}
 .item .n{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:900;background:var(--lsoft);color:var(--lc)}
 .item.done .n{background:var(--lc);color:#fff}
 .item .t{flex:1;font-weight:800;line-height:1.25}
 .item .t small{display:block;font-weight:600;color:var(--mut);font-size:13px;margin-top:2px}
-.item .t .ar{font-size:14px;color:var(--mut);font-weight:500}
-.item .go{color:var(--mut);font-size:22px}
+.badges{display:flex;gap:4px}
+.badges span{font-size:11px;font-weight:900;border-radius:8px;padding:2px 6px;background:var(--line);color:var(--mut)}
+.badges span.on{background:var(--lc);color:#fff}
 </style>
-<section id="home">
-  <header><div class="wrap">
-    <h1>Small Stories,<br>Big Goals</h1>
-    <p class="sub">105 graded stories · listen line by line</p>
-    <p class="sub ar" dir="rtl">قصص قصيرة متدرّجة مع الصوت — استمع جملة بجملة</p>
-    <div class="stats"><div class="stat"><b id="sDone">0</b>stories read</div><div class="stat"><b id="sStreak">0</b>day streak</div><div class="stat"><b id="sWords">0</b>words read</div></div>
-    <div class="prog"><i id="pBar"></i></div>
-    <div class="off" id="off">
-      <div class="offt"><b id="offTitle">Use without internet</b><span class="ar" dir="rtl" id="offAr">نزّل كل القصص والأصوات على هاتفك مرة واحدة</span></div>
-      <button id="offBtn">Download all · 75 MB</button>
-      <div class="offbar hide" id="offBar"><i id="offI"></i></div>
-    </div>
-  </div></header>
+<section id="vStories" class="view hide">
+  <div class="wrap"><h2 class="sec">Stories</h2><p class="sub" id="lvinfo"></p></div>
   <nav class="tabs" id="tabs"></nav>
-  <div class="wrap"><p class="lvinfo" id="lvinfo"></p><div class="list" id="list"></div></div>
+  <div class="wrap"><div class="list" id="list"></div></div>
 </section>
 
+<!-- ===================== PHRASES ===================== -->
 <style>
-#reader{min-height:100vh;padding-bottom:190px}
-.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:8px;min-height:56px}
+.pcard{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:22px 18px;text-align:center;margin:12px 0}
+.pcard .ar{font-size:24px;line-height:1.6;font-weight:700}
+.pcard .from{color:var(--mut);font-size:13px;margin-top:6px}
+.pcard .en{font:600 22px/1.4 Literata,serif;margin-top:16px;color:var(--c)}
+.grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.grades button{min-height:56px;border-radius:14px;font-weight:900;font-size:14px;line-height:1.1}
+.grades small{display:block;font-weight:700;opacity:.8;font-size:11px}
+.g0{background:light-dark(#fde8e8,#3a1d1f);color:var(--red)}.g1{background:light-dark(#fff1dc,#3a2c14);color:#c07a12}.g2{background:light-dark(#e3f5ea,#163124);color:var(--ok)}.g3{background:var(--soft);color:var(--c)}
+.pstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pstats div{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px;text-align:center;font-size:13px;color:var(--mut)}
+.pstats b{display:block;font-size:22px;color:var(--ink)}
+.plist{display:grid;gap:6px;margin-top:10px}
+.pl{display:flex;gap:10px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;font-size:15px}
+.pl .e{flex:1;font-weight:700}.pl .a{color:var(--mut);font-size:14px}
+.pl button{min-width:40px;min-height:40px;border-radius:10px;background:var(--soft);color:var(--c);font-weight:900}
+.lvl{font-size:11px;font-weight:900;border-radius:8px;padding:2px 6px;background:var(--line)}
+</style>
+<section id="vPhrases" class="view hide">
+  <div class="wrap">
+    <h2 class="sec">Phrases</h2>
+    <p class="sub ar" dir="rtl">اقرأ المعنى بالعربية، قل العبارة بالإنجليزية بصوت عالٍ، ثم تحقّق. العبارات تعود حسب درجة تذكّرك لها.</p>
+    <div class="pstats"><div><b id="pDue">0</b>due today</div><div><b id="pLearn">0</b>learning</div><div><b id="pKnown">0</b>known</div></div>
+    <div id="review"></div>
+    <h2 class="sec" style="font-size:18px">All your phrases</h2>
+    <p class="sub">Phrases are added when you finish a story.</p>
+    <div class="plist" id="plist"></div>
+  </div>
+</section>
+
+<!-- ===================== DIARY ===================== -->
+<style>
+.ent{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin:8px 0}
+.ent .h{display:flex;justify-content:space-between;gap:8px;font-weight:800}
+.ent .h small{color:var(--mut);font-weight:700}
+.ent .p{color:var(--mut);font-size:14px;margin:2px 0 8px}
+.meters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.meters div{background:var(--soft);border-radius:12px;padding:8px;text-align:center;font-size:12px;color:var(--mut);line-height:1.2}
+.meters b{display:block;font-size:18px;color:var(--ink)}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.prompt{font:700 19px/1.45 Literata,serif;margin:6px 0 10px}
+.timer{font:900 44px/1 Nunito;text-align:center;margin:10px 0;font-variant-numeric:tabular-nums}
+.level{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px 0}
+.level i{display:block;height:100%;width:0;background:var(--red);transition:width .08s}
+</style>
+<section id="vDiary" class="view hide">
+  <div class="wrap">
+    <h2 class="sec">Speaking diary</h2>
+    <p class="sub ar" dir="rtl">سجّل دقيقة واحدة كل أسبوع. بعد أشهر ستسمع الفرق بنفسك.</p>
+    <div class="card" id="wk"></div>
+    <div id="cmpBox"></div>
+    <h2 class="sec" style="font-size:18px">Recordings</h2>
+    <div id="entries"></div>
+  </div>
+</section>
+
+<!-- ===================== READER ===================== -->
+<style>
+#vReader{padding-bottom:20px}
+.top{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;gap:8px;min-height:54px}
 .top .back{min-width:44px;min-height:44px;font-size:24px}
 .top .ttl{flex:1;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chip{min-height:36px;padding:0 12px;border-radius:20px;border:1.5px solid var(--line);font-size:13px;font-weight:800;background:var(--card)}
-.chip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
-.hero{padding:20px 0 6px}
-.hero .lv{display:inline-block;background:var(--c);color:#fff;font-weight:900;font-size:13px;padding:3px 12px;border-radius:20px}
-.hero h2{font:900 30px/1.1 Nunito;margin:10px 0 2px;color:var(--c)}
-.hero .ar{color:var(--mut);font-size:17px}
+.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px 0 10px}
+.modes button{min-height:44px;border-radius:12px;font-weight:900;font-size:14px;background:var(--card);border:1.5px solid var(--line);line-height:1.1}
+.modes button small{display:block;font-weight:600;font-size:11px;color:var(--mut);font-family:'Noto Naskh Arabic'}
+.modes button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.modes button[aria-pressed=true] small{color:#fff;opacity:.9}
+.shero{padding:16px 0 4px}
+.shero .lv{display:inline-block;background:var(--c);color:#fff;font-weight:900;font-size:13px;padding:3px 12px;border-radius:20px}
+.shero h2{font:900 28px/1.1 Nunito;margin:10px 0 2px;color:var(--c)}
+.shero .ar{color:var(--mut);font-size:17px}
 .words{background:var(--soft);border-radius:18px;padding:14px 16px;margin:14px 0}
-.words h3,.qbox h3{margin:0 0 8px;font-size:14px;font-weight:900;color:var(--c)}
+.words h3,.box h3{margin:0 0 8px;font-size:14px;font-weight:900;color:var(--c)}
 .wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 14px}
 .wgrid div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted var(--line);padding:3px 0;font-size:15px}
-.wgrid b{font-weight:800}
-.wgrid span{color:var(--mut);font-family:'Noto Naskh Arabic';text-align:right}
-.story{font:19px/1.75 Literata,Georgia,serif;margin:18px 0}
+.wgrid b{font-weight:800}.wgrid span{color:var(--mut);font-family:'Noto Naskh Arabic';text-align:right}
+.story{font:19px/1.75 Literata,Georgia,serif;margin:18px 0 190px}
 .story p{margin:0 0 14px}
-.s{border-radius:6px;padding:1px 2px;transition:background .2s;cursor:pointer}
+.s{border-radius:6px;padding:1px 2px;cursor:pointer;transition:background .2s}
 .s.on{background:var(--hi);box-shadow:0 0 0 3px var(--hi)}
 .s.read{color:var(--mut)}
 .story.blur .s:not(.on){filter:blur(5px)}
 .kw{color:var(--c);font-weight:600;text-decoration:underline dotted 2px;text-underline-offset:4px}
-.qbox{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;margin:14px 0}
-.qbox ol{margin:0;padding-left:20px}
-.qbox li{margin-bottom:10px}
-.qbox details summary{color:var(--c);font-weight:800;font-size:14px;cursor:pointer;min-height:32px}
-.qbox details p{margin:4px 0 0;color:var(--mut)}
-.talk{background:light-dark(#fff8e6,#2d2613);border-radius:18px;padding:14px 16px;font-style:italic}
-.talk b{font-style:normal;color:#c08a12}
-.donebtn{width:100%;min-height:52px;border-radius:16px;background:var(--c);color:#fff;font-weight:900;margin:18px 0 8px;font-size:17px}
-.nextbtn{width:100%;min-height:48px;border-radius:16px;border:1.5px solid var(--line);font-weight:800}
-.pop{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:200px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-weight:800;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:90vw}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;margin:14px 0}
+.box ol{margin:0;padding-left:20px}.box li{margin-bottom:10px}
+.box details summary{color:var(--c);font-weight:800;font-size:14px;cursor:pointer;min-height:32px}
+.box details p{margin:4px 0 0;color:var(--mut)}
+.pop{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:210px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-weight:800;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:90vw}
 .pop span{font-family:'Noto Naskh Arabic';margin-left:10px;font-weight:500}
-.player{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -8px 30px rgba(0,0,0,.08);padding:10px 0 calc(12px + env(safe-area-inset-bottom))}
-.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;cursor:pointer}
-.bar i{display:block;height:100%;width:0;background:var(--c)}
-.ctr{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px}
-.ctr button.r{width:52px;height:52px;border-radius:50%;font-size:20px;background:var(--soft);color:var(--c);font-weight:900}
-.ctr button.big{width:68px;height:68px;font-size:28px;background:var(--c);color:#fff}
-.opts{display:flex;justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap}
-.meta{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:6px;font-weight:700}
+.player{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));z-index:10;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -8px 30px rgba(0,0,0,.08);padding:10px 0 12px}
+.pbar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;cursor:pointer}
+.pbar i{display:block;height:100%;width:0;background:var(--c)}
+.ctr{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px}
+.ctr button.r{width:50px;height:50px;border-radius:50%;font-size:19px;background:var(--soft);color:var(--c);font-weight:900}
+.ctr button.big{width:64px;height:64px;font-size:26px;background:var(--c);color:#fff}
+.opts{display:flex;justify-content:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+.chip{min-height:36px;padding:0 12px;border-radius:20px;border:1.5px solid var(--line);font-size:13px;font-weight:800;background:var(--card)}
+.chip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.meta{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:5px;font-weight:700}
+/* shadow */
+.shc{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:20px 18px;margin:14px 0}
+.shc .cnt{color:var(--mut);font-weight:800;font-size:13px;display:flex;justify-content:space-between}
+.shc .sent{font:600 23px/1.5 Literata,serif;margin:14px 0 18px;min-height:3em}
+.shc .big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.shc .big button{min-height:72px;border-radius:18px;font-weight:900;font-size:14px;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.shc .big button span{font-size:22px}
+.b1{background:var(--soft);color:var(--c)}.b2{background:var(--red);color:#fff}.b3{background:light-dark(#e3f5ea,#163124);color:var(--ok)}
+.b2.on{animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.nav2{display:flex;justify-content:space-between;margin-top:14px;gap:10px}
+.seg{display:flex;background:var(--line);border-radius:12px;padding:3px;gap:3px;margin:10px 0}
+.seg button{flex:1;min-height:38px;border-radius:10px;font-weight:800;font-size:13px}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--c)}
+/* retell */
+.rounds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.rounds div{border:1.5px solid var(--line);border-radius:14px;padding:8px;text-align:center;font-size:12px;color:var(--mut)}
+.rounds div b{display:block;font-size:16px;color:var(--ink)}
+.rounds div.cur{border-color:var(--c);background:var(--soft)}
+.rounds div.fin{border-color:var(--ok)}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.keys span{background:var(--soft);color:var(--c);font-weight:800;font-size:14px;border-radius:10px;padding:4px 10px}
+.res{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0}
+.bars{display:grid;gap:6px;margin-top:8px}
+.bars div{display:grid;grid-template-columns:70px minmax(0,1fr) 46px;gap:8px;align-items:center;font-size:13px;font-weight:700}
+.bars i{display:block;height:12px;border-radius:6px;background:var(--c)}
 </style>
-<section id="reader" class="hide">
-  <div class="top"><div class="wrap"><button class="back" id="back" aria-label="Back to stories">←</button><div class="ttl" id="rTitle"></div></div></div>
+<section id="vReader" class="view hide">
+  <div class="top"><div class="wrap"><button class="back" id="back" aria-label="Back">←</button><div class="ttl" id="rTitle"></div></div>
+    <div class="wrap"><div class="modes" id="modes">
+      <button data-m="listen" aria-pressed="true">Listen<small>استمع</small></button>
+      <button data-m="shadow" aria-pressed="false">Shadow<small>ردّد</small></button>
+      <button data-m="retell" aria-pressed="false">Retell<small>أعِد القصة</small></button>
+      <button data-m="check" aria-pressed="false">Check<small>تحقّق وتكلّم</small></button>
+    </div></div></div>
   <div class="wrap" id="rBody"></div>
-  <div class="player"><div class="wrap">
-    <div class="bar" id="bar"><i id="barI"></i></div>
+  <div class="player hide" id="player"><div class="wrap">
+    <div class="pbar" id="pbar"><i id="pbarI"></i></div>
     <div class="meta"><span id="lineNo"></span><span id="src"></span></div>
     <div class="ctr">
       <button class="r" id="prev" aria-label="Previous sentence">⏮</button>
-      <button class="r" id="rep" aria-label="Repeat this sentence">↻</button>
+      <button class="r" id="rep" aria-label="Repeat sentence">↻</button>
       <button class="r big" id="play" aria-label="Play">▶</button>
       <button class="r" id="next" aria-label="Next sentence">⏭</button>
       <button class="r" id="spd" aria-label="Speed">1×</button>
@@ -135,153 +258,395 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--c);outline-offset:2
     <div class="opts">
       <button class="chip" id="oLoop" aria-pressed="false">Loop sentence</button>
       <button class="chip" id="oStep" aria-pressed="false">Pause after each</button>
-      <button class="chip" id="oBlur" aria-pressed="false">Listen first (hide text)</button>
+      <button class="chip" id="oBlur" aria-pressed="false">Hide text</button>
     </div>
   </div></div>
 </section>
+
+<!-- ===================== BOTTOM NAV ===================== -->
+<style>
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
+.bnav button{min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:800;color:var(--mut)}
+.bnav button span{font-size:20px;line-height:1}
+.bnav button[aria-current=page]{color:var(--c)}
+.bnav .dot{position:relative}
+.bnav .dot b{position:absolute;top:-6px;right:-14px;background:var(--red);color:#fff;font-size:10px;border-radius:9px;padding:1px 5px}
+</style>
+<nav class="bnav" id="bnav">
+  <button data-v="vToday" aria-current="page"><span>☀</span>Today</button>
+  <button data-v="vStories"><span>📖</span>Stories</button>
+  <button data-v="vPhrases"><span class="dot">💬<b id="nDue" class="hide">0</b></span>Phrases</button>
+  <button data-v="vDiary"><span>🎙</span>Diary</button>
+</nav>
 <div class="pop hide" id="pop"></div>
 <audio id="au" preload="auto"></audio>
+<audio id="au2"></audio>
 
 <script>
 {
-const LV={A0:{c:'#2E9E6B',s:'light-dark(#e7f6ee,#16301f)',n:'Starter',ar:'مبتدئ تام'},A1:{c:'#1C8C9E',s:'light-dark(#e3f4f6,#12303a)',n:'Elementary',ar:'مبتدئ'},A2:{c:'#2F6FD6',s:'light-dark(#e8effc,#1b2a44)',n:'Pre-intermediate',ar:'أساسي'},B1:{c:'#7A4CC2',s:'light-dark(#f1ebfa,#2a1f3d)',n:'Intermediate',ar:'متوسط'},B2:{c:'#D9672B',s:'light-dark(#fdefe6,#3a2316)',n:'Upper-intermediate',ar:'فوق المتوسط'}};
+/* ---------- basics ---------- */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem('ssbg_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('ssbg_'+k,JSON.stringify(v))}catch(e){}}};
-let ready=false,pending=false,D=[],TM={},level=store.get('level','A0'),done=store.get('done',{}),cur=null,lines=[],idx=0,playing=false,speed=store.get('speed',0.9),loop=false,step=false,useTTS=false;
+const pad=n=>String(n).padStart(2,'0');
+const dkey=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const addDays=(k,n)=>{const [y,m,d]=k.split('-').map(Number);const x=new Date(y,m-1,d+n);return dkey(x)};
+const today=()=>dkey();
+const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+pad(s%60)};
+const LV={A0:{c:'#2E9E6B',s:'light-dark(#e7f6ee,#16301f)',n:'Starter',ar:'مبتدئ تام',rt:[60,45,30]},A1:{c:'#1C8C9E',s:'light-dark(#e3f4f6,#12303a)',n:'Elementary',ar:'مبتدئ',rt:[90,60,45]},A2:{c:'#2F6FD6',s:'light-dark(#e8effc,#1b2a44)',n:'Pre-intermediate',ar:'أساسي',rt:[120,90,60]},B1:{c:'#7A4CC2',s:'light-dark(#f1ebfa,#2a1f3d)',n:'Intermediate',ar:'متوسط',rt:[180,120,90]},B2:{c:'#D9672B',s:'light-dark(#fdefe6,#3a2316)',n:'Upper-intermediate',ar:'فوق المتوسط',rt:[240,180,120]}};
 const AP=id=>(id[0]==='b'?'audio-b/':'audio-a/')+id+'.mp3';
-const au=$('au'),SPEEDS=[0.7,0.8,0.9,1,1.15];
+const PP=id=>'audio-p/'+id+'.mp3';
+let D=[],TM={},PH=[],level=store.get('level','A0'),done=store.get('done',{}),speed=store.get('speed',0.9);
+const log=store.get('log',{});
+function act(k,n=1){const t=today();log[t]=log[t]||{};log[t][k]=(log[t][k]||0)+n;store.set('log',log)}
+function toast(html,ms=2600){const p=$('pop');p.innerHTML=html;p.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>p.classList.add('hide'),ms)}
 
-function stats(){
-  const ids=Object.keys(done);$('sDone').textContent=ids.length;
-  $('sWords').textContent=D.filter(s=>done[s.id]).reduce((a,s)=>a+s.words,0).toLocaleString();
-  const days=new Set(Object.values(done));let st=0,d=new Date();
-  const key=x=>x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate();
-  if(!days.has(key(d)))d.setDate(d.getDate()-1);
-  while(days.has(key(d))){st++;d.setDate(d.getDate()-1)}
-  $('sStreak').textContent=st;$('pBar').style.width=(ids.length/Math.max(D.length,1)*100)+'%';
+/* ---------- IndexedDB for recordings ---------- */
+const DB={db:null,open(){return this.db?Promise.resolve(this.db):new Promise((res,rej)=>{const r=indexedDB.open('ssbg',1);r.onupgradeneeded=()=>r.result.createObjectStore('rec',{keyPath:'id'});r.onsuccess=()=>{this.db=r.result;res(this.db)};r.onerror=()=>rej(r.error)})},
+  async put(o){const db=await this.open();return new Promise((res,rej)=>{const t=db.transaction('rec','readwrite');t.objectStore('rec').put(o);t.oncomplete=res;t.onerror=()=>rej(t.error)})},
+  async all(){const db=await this.open();return new Promise((res,rej)=>{const q=db.transaction('rec').objectStore('rec').getAll();q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})},
+  async del(id){const db=await this.open();return new Promise(res=>{const t=db.transaction('rec','readwrite');t.objectStore('rec').delete(id);t.oncomplete=res})}};
+
+/* ---------- Recorder + fluency analysis ---------- */
+const Rec={stream:null,mr:null,chunks:[],ctx:null,an:null,raf:0,
+  async start(meterEl){
+    if(!navigator.mediaDevices?.getUserMedia)throw new Error('nomic');
+    if(!this.stream)this.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
+    const type=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||'';
+    this.mr=new MediaRecorder(this.stream,type?{mimeType:type}:{});this.chunks=[];
+    this.mr.ondataavailable=e=>{if(e.data.size)this.chunks.push(e.data)};
+    this.mr.start(250);this.t0=performance.now();
+    if(meterEl){try{this.ctx=this.ctx||new AudioContext();const src=this.ctx.createMediaStreamSource(this.stream);this.an=this.ctx.createAnalyser();this.an.fftSize=512;src.connect(this.an);const buf=new Float32Array(512);
+      const tick=()=>{this.an.getFloatTimeDomainData(buf);let s=0;for(const v of buf)s+=v*v;meterEl.style.width=Math.min(100,Math.sqrt(s/buf.length)*400)+'%';this.raf=requestAnimationFrame(tick)};tick()}catch(e){}}
+  },
+  stop(){return new Promise(res=>{cancelAnimationFrame(this.raf);if(!this.mr||this.mr.state==='inactive')return res(null);this.mr.onstop=()=>res(new Blob(this.chunks,{type:this.mr.mimeType||'audio/webm'}));this.mr.stop()})},
+  release(){try{this.stream?.getTracks().forEach(t=>t.stop())}catch(e){}this.stream=null}
+};
+async function analyze(blob){
+  try{const ctx=Rec.ctx||(Rec.ctx=new AudioContext());const ab=await ctx.decodeAudioData(await blob.arrayBuffer());
+    const d=ab.getChannelData(0),sr=ab.sampleRate,F=Math.round(sr*0.03),r=[];
+    for(let i=0;i+F<=d.length;i+=F){let s=0;for(let j=i;j<i+F;j++)s+=d[j]*d[j];r.push(Math.sqrt(s/F))}
+    if(!r.length)return{dur:ab.duration,speak:0,pauses:0,longest:0};
+    const so=[...r].sort((a,b)=>a-b),noise=so[Math.floor(so.length*.15)],peak=so[Math.floor(so.length*.95)];
+    const th=Math.max(0.006,noise+(peak-noise)*0.10);
+    const v=r.map(x=>x>th);{let g=0;for(let i=0;i<v.length;i++){if(v[i]){if(g>0&&g<=8)for(let j=i-g;j<i;j++)v[j]=true;g=0}else g++}}let first=v.indexOf(true),last=v.lastIndexOf(true);
+    if(first<0)return{dur:ab.duration,speak:0,pauses:0,longest:0};
+    let speech=0,pauses=0,run=0,longest=0;
+    for(let i=first;i<=last;i++){if(v[i]){speech++;if(run*0.03>=1.0){pauses++;longest=Math.max(longest,run*0.03)}run=0}else run++}
+    const span=(last-first+1)*0.03;
+    return{dur:ab.duration,talk:span,speak:Math.round(speech*0.03/Math.max(span,0.1)*100),pauses,longest:Math.round(longest*10)/10,speechSec:Math.round(speech*0.03)};
+  }catch(e){return null}
 }
-function tabs(){
-  $('tabs').innerHTML=Object.keys(LV).map(k=>`<button style="--lc:${LV[k].c}" aria-pressed="${k===level}" data-l="${k}">${k} · ${D.filter(s=>s.level===k&&done[s.id]).length}/${D.filter(s=>s.level===k).length}</button>`).join('');
+function meters(a){if(!a)return'<p class="sub">Could not analyse this recording.</p>';
+  return `<div class="meters"><div><b>${fmt(a.talk||a.dur)}</b>talking time</div><div><b>${a.speak}%</b>sound, not silence</div><div><b>${a.pauses}</b>pauses over 1s</div></div>`}
+function micError(e){toast(e&&e.message==='nomic'?'Microphone not available on this browser':'Please allow the microphone · <span>اسمح باستعمال الميكروفون</span>',4000)}
+const au2=$('au2');
+function playBlob(b){try{au2.pause();if(au2.dataset.u)URL.revokeObjectURL(au2.dataset.u);const u=URL.createObjectURL(b);au2.dataset.u=u;au2.src=u;return au2.play()}catch(e){}}
+
+/* ---------- navigation ---------- */
+let curView='vToday',prevView='vToday';
+function show(v){
+  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hide',x.id!==v));curView=v;
+  $('bnav').querySelectorAll('button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.v===v));
+  if(v!=='vReader'){stopAll();$('player').classList.add('hide')}
+  if(v==='vToday')renderToday();if(v==='vStories')renderStories();if(v==='vPhrases')renderPhrases();if(v==='vDiary')renderDiary();
+  window.scrollTo(0,0);
 }
-function list(){
+$('bnav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){if(b.dataset.v==='vToday')history.replaceState(null,'',location.pathname);show(b.dataset.v)}});
+
+/* ---------- TODAY ---------- */
+function streak(){const days=new Set(Object.keys(log).filter(k=>Object.keys(log[k]).length));let st=0,k=today();if(!days.has(k))k=addDays(k,-1);while(days.has(k)){st++;k=addDays(k,-1)}return st}
+function nextStory(){const lvStories=D.filter(s=>s.level===level);return lvStories.find(s=>!done[s.id])||D.find(s=>!done[s.id])||D[0]}
+function renderToday(){
+  const t=today(),L=log[t]||{};
+  $('tDate').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  $('sStreak').textContent=streak();$('sDone').textContent=Object.keys(done).length;
+  const srs=store.get('srs',{});$('sPh').textContent=Object.values(srs).filter(x=>x.b>=3).length;
+  $('sMin').textContent=Math.round(Object.values(log).reduce((a,x)=>a+(x.speakSec||0),0)/60);
+  const s=store.get('todayStory',{});let st=(s.d===t&&D.find(x=>x.id===s.id))||nextStory();store.set('todayStory',{d:t,id:st.id});
+  const due=dueQueue().length;
+  const steps=[
+    {k:'review',ic:'💬',t:'Review phrases',sub:!unlocked().length?'Unlocks after your first story · تُفتح بعد أول قصة':due?`${due} phrases waiting · راجع العبارات`:'Nothing due — great! · لا شيء للمراجعة',min:'5 min',go:()=>show('vPhrases'),ok:L.review>0||(!due&&unlocked().length>0)},
+    {k:'listen',ic:'🎧',t:`Listen: ${st.title}`,sub:`${st.level} · ${st.words} words · استمع للقصة`,min:'5 min',go:()=>open(st.id,'listen'),ok:L['listen_'+st.id]},
+    {k:'shadow',ic:'🗣',t:'Shadow it',sub:'Repeat each sentence · ردّد كل جملة',min:'5 min',go:()=>open(st.id,'shadow'),ok:L['shadow_'+st.id]},
+    {k:'retell',ic:'⏱',t:'Retell it 3 times',sub:'Shorter time each round · أعِد القصة 3 مرات',min:'6 min',go:()=>open(st.id,'retell'),ok:L['retell_'+st.id]},
+    {k:'talk',ic:'🎙',t:'Talk for one minute',sub:'Answer the Talk question · أجب بصوتك',min:'3 min',go:()=>open(st.id,'check'),ok:L['talk_'+st.id]}
+  ];
+  const n=steps.filter(x=>x.ok).length;$('planBar').style.width=n/steps.length*100+'%';$('planTxt').textContent=n+'/'+steps.length;
+  $('plan').innerHTML=steps.map((x,i)=>`<button class="step ${x.ok?'done':''}" data-i="${i}"><span class="ic">${x.ok?'✓':x.ic}</span><span class="t">${esc(x.t)}<small>${esc(x.sub)}</small></span><span class="min">${x.min}</span></button>`).join('');
+  $('plan').onclick=e=>{const b=e.target.closest('.step');if(b)steps[+b.dataset.i].go()};
+  updateDueDot();
+}
+
+/* ---------- STORIES ---------- */
+function renderStories(){
   const L=LV[level];document.body.style.setProperty('--lc',L.c);document.body.style.setProperty('--lsoft',L.s);
+  $('tabs').innerHTML=Object.keys(LV).map(k=>`<button style="--lc:${LV[k].c}" aria-pressed="${k===level}" data-l="${k}">${k} · ${D.filter(s=>s.level===k&&done[s.id]).length}/${D.filter(s=>s.level===k).length}</button>`).join('');
   $('lvinfo').innerHTML=`<b style="color:${L.c}">${level} · ${L.n}</b> · <span class="ar" dir="rtl">${L.ar}</span>`;
-  $('list').innerHTML=D.map((s,i)=>s.level!==level?'':`<button class="item ${done[s.id]?'done':''}" data-id="${s.id}" style="--lc:${L.c};--lsoft:${L.s}"><span class="n">${done[s.id]?'✓':i+1}</span><span class="t">${esc(s.title)}<small>${s.words} words${TM[s.id]?' · audio':''} · <span class="ar">${esc(s.title_ar)}</span></small></span><span class="go">›</span></button>`).join('');
+  const prog=store.get('prog',{});
+  $('list').innerHTML=D.map((s,i)=>s.level!==level?'':`<button class="item ${done[s.id]?'done':''}" data-id="${s.id}" style="--lc:${L.c};--lsoft:${L.s}"><span class="n">${done[s.id]?'✓':i+1}</span><span class="t">${esc(s.title)}<small>${s.words} words · <span class="ar">${esc(s.title_ar)}</span></small></span><span class="badges"><span class="${prog[s.id]?.sh?'on':''}" title="Shadowed">S</span><span class="${prog[s.id]?.rt?'on':''}" title="Retold">R</span></span></button>`).join('');
 }
-function home(){$('reader').classList.add('hide');$('home').classList.remove('hide');stop();stats();tabs();list();if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;level=b.dataset.l;store.set('level',level);renderStories()});
+$('list').addEventListener('click',e=>{const b=e.target.closest('.item');if(b)open(b.dataset.id,'listen')});
+function markProg(id,k){const p=store.get('prog',{});p[id]=p[id]||{};p[id][k]=1;store.set('prog',p)}
+function markDone(id){if(!done[id]){done[id]=today();store.set('done',done)}}
 
+/* ---------- READER ---------- */
+const au=$('au'),SPEEDS=[0.7,0.8,0.9,1,1.15];
+let cur=null,lines=[],idx=0,playing=false,loop=false,step=false,useTTS=false,ready=false,pending=false,mode='listen',segEnd=null,segCb=null;
 function markKW(t,words){let out=esc(t);for(const w of words.slice().sort((a,b)=>b.length-a.length)){const re=new RegExp('(^|[^\\w>])('+esc(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![\\w<])','i');out=out.replace(re,(m,p,x)=>p+`<span class="kw" data-w="${esc(w)}">${x}</span>`)}return out}
-function open(id){
-  const s=D.find(x=>x.id===id);if(!s)return;cur=s;idx=0;stop();
+function open(id,m='listen'){
+  const s=D.find(x=>x.id===id);if(!s)return;stopAll();cur=s;idx=0;lines=[];s.paragraphs.forEach(p=>p.forEach(t=>lines.push(t)));
   const L=LV[s.level];document.documentElement.style.setProperty('--c',L.c);document.documentElement.style.setProperty('--soft',L.s);
-  const kws=s.vocab.map(v=>v[0].replace(/\s*\(.*?\)/,'').trim());
-  lines=[];let k=0;
-  const story=s.paragraphs.map(p=>'<p>'+p.map(t=>{lines.push(t);return `<span class="s" data-i="${k++}">${markKW(t,kws)}</span>`}).join(' ')+'</p>').join('');
-  const n=D.indexOf(s)+1;
-  $('rTitle').textContent=`${n}. ${s.title}`;
-  $('rBody').innerHTML=`<div class="hero"><span class="lv">${s.level}</span><h2>${esc(s.title)}</h2><div class="ar" dir="rtl">${esc(s.title_ar)}</div></div>
-  <div class="words"><h3>Words to know · <span class="ar">كلمات قبل القراءة</span></h3><div class="wgrid">${s.vocab.map(v=>`<div><b>${esc(v[0])}</b><span dir="rtl">${esc(v[1])}</span></div>`).join('')}</div></div>
-  <div class="story" id="story">${story}</div>
-  <div class="qbox"><h3>Check · <span class="ar">أسئلة الفهم</span></h3><ol>${s.questions.map(q=>`<li>${esc(q[0])}<details><summary>Show answer</summary><p>${esc(q[1])}</p></details></li>`).join('')}</ol></div>
-  <div class="talk"><b>Talk ·</b> ${esc(s.talk)}</div>
-  <button class="donebtn" id="doneB">${done[s.id]?'✓ Read again later':'Mark as read'}</button>
-  ${D[n]?`<button class="nextbtn" id="nextS" data-id="${D[n].id}">Next story: ${esc(D[n].title)} →</button>`:''}`;
-  if($('oBlur').getAttribute('aria-pressed')==='true')$('story').classList.add('blur');
-  const t=TM[s.id];useTTS=!t;
+  $('rTitle').textContent=`${D.indexOf(s)+1}. ${s.title}`;
   ready=false;pending=false;if(au.dataset.u){URL.revokeObjectURL(au.dataset.u);au.dataset.u=''}
+  const t=TM[s.id];useTTS=!t;
   if(t){$('src').textContent='Loading audio…';const want=s.id;
     fetch(AP(s.id)).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{if(cur.id!==want)return;const u=URL.createObjectURL(b);au.dataset.u=u;au.src=u;au.playbackRate=speed;
-      au.addEventListener('loadedmetadata',()=>{ready=true;$('src').textContent='Natural voice';if(pending)start()},{once:true})})
+      au.addEventListener('loadedmetadata',()=>{ready=true;$('src').textContent='Natural voice';if(pending)resume()},{once:true})})
     .catch(()=>{useTTS=true;$('src').textContent='Device voice'})}
   else{au.removeAttribute('src');$('src').textContent='Device voice'}
-  $('home').classList.add('hide');$('reader').classList.remove('hide');window.scrollTo(0,0);
-  ui();history.replaceState(null,'','#'+s.id);
+  if(curView!=='vReader')prevView=curView;show('vReader');setMode(m);history.replaceState(null,'','#'+s.id);
+}
+function setMode(m){mode=m;stopAll();$('modes').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+  $('player').classList.toggle('hide',m!=='listen');({listen:rListen,shadow:rShadow,retell:rRetell,check:rCheck})[m]();window.scrollTo(0,0)}
+$('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
+$('back').onclick=()=>{history.replaceState(null,'',location.pathname);show(prevView)};
+function stopAll(){playing=false;pending=false;segEnd=null;segCb=null;try{au.pause()}catch(e){}try{au2.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}if(Rec.mr&&Rec.mr.state!=='inactive')Rec.stop();clearInterval(rtTimer);if(cur&&mode==='listen')ui()}
+
+/* listen */
+function rListen(){
+  const s=cur,kws=s.vocab.map(v=>v[0].replace(/\s*\(.*?\)/,'').trim());let k=0;
+  const story=s.paragraphs.map(p=>'<p>'+p.map(t=>`<span class="s" data-i="${k++}">${markKW(t,kws)}</span>`).join(' ')+'</p>').join('');
+  $('rBody').innerHTML=`<div class="shero"><span class="lv">${s.level}</span><h2>${esc(s.title)}</h2><div class="ar" dir="rtl">${esc(s.title_ar)}</div></div>
+  <div class="words"><h3>Words to know · <span class="ar">كلمات قبل القراءة</span></h3><div class="wgrid">${s.vocab.map(v=>`<div><b>${esc(v[0])}</b><span dir="rtl">${esc(v[1])}</span></div>`).join('')}</div></div>
+  <div class="story ${$('oBlur').getAttribute('aria-pressed')==='true'?'blur':''}" id="story">${story}</div>`;
+  ui();
 }
 function ui(){
+  if(mode!=='listen'||!cur)return;
   document.querySelectorAll('.s').forEach(e=>{const i=+e.dataset.i;e.classList.toggle('on',i===idx);e.classList.toggle('read',i<idx)});
   $('lineNo').textContent=`Sentence ${idx+1} / ${lines.length}`;
-  $('play').textContent=playing?'❚❚':'▶';$('play').setAttribute('aria-label',playing?'Pause':'Play');
-  $('spd').textContent=speed+'×';
-  const t=TM[cur?.id];if(t&&au.duration)$('barI').style.width=(au.currentTime/au.duration*100)+'%';else $('barI').style.width=(idx/Math.max(lines.length,1)*100)+'%';
+  $('play').textContent=playing?'❚❚':'▶';$('spd').textContent=speed+'×';
+  if(TM[cur.id]&&au.duration)$('pbarI').style.width=(au.currentTime/au.duration*100)+'%';else $('pbarI').style.width=(idx/Math.max(lines.length,1)*100)+'%';
 }
-function scrollTo(i){const e=document.querySelector(`.s[data-i="${i}"]`);if(!e)return;const r=e.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-220)window.scrollBy({top:r.top-innerHeight*0.33,behavior:'smooth'})}
-function go(i,play=true){idx=Math.max(0,Math.min(lines.length-1,i));ui();scrollTo(idx);if(play)start()}
-function start(){
-  playing=true;ui();
-  if(useTTS){speakLine();return}
-  if(!ready){pending=true;return}pending=false;
-  const ln=TM[cur.id].lines[idx];au.currentTime=ln[0];au.playbackRate=speed;au.play().catch(()=>{playing=false;ui()});
-}
-function stop(){playing=false;pending=false;try{au.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){};if(cur)ui()}
-function afterLine(){
-  if(loop){start();return}
-  if(idx>=lines.length-1){stop();return}
-  idx++;ui();scrollTo(idx);
-  if(step){stop();return}
-  if(useTTS)speakLine();
-}
+function scrollToLine(i){const e=document.querySelector(`.s[data-i="${i}"]`);if(!e)return;const r=e.getBoundingClientRect();if(r.top<130||r.bottom>innerHeight-260)window.scrollBy({top:r.top-innerHeight*0.3,behavior:'smooth'})}
+function go(i,p=true){idx=Math.max(0,Math.min(lines.length-1,i));ui();scrollToLine(idx);if(p)resume()}
+function resume(){playing=true;ui();if(useTTS){speakLine(lines[idx],()=>{if(playing)setTimeout(afterTTS,350)});return}
+  if(!ready){pending=true;return}pending=false;au.currentTime=TM[cur.id].lines[idx][0];au.playbackRate=speed;au.play().catch(()=>{playing=false;ui()})}
+function afterTTS(){if(loop)return resume();if(idx>=lines.length-1){finishListen();return}idx++;ui();scrollToLine(idx);if(step){playing=false;ui();return}resume()}
+function finishListen(){playing=false;ui();act('listen_'+cur.id);toast('Story finished · <span>أحسنت! الآن جرّب "Shadow"</span>')}
 au.addEventListener('timeupdate',()=>{
-  if(useTTS||!cur||!TM[cur.id])return;const L=TM[cur.id].lines;const t=au.currentTime;
+  if(!cur||useTTS||!TM[cur.id])return;const L=TM[cur.id].lines,t=au.currentTime;
+  if(segEnd!=null){if(t>=segEnd){au.pause();segEnd=null;const cb=segCb;segCb=null;cb&&cb()}return}
+  if(mode!=='listen')return;
   if(playing&&t>=L[idx][1]+0.15){
     if(loop){au.currentTime=L[idx][0];return}
-    if(step){au.pause();playing=false;if(idx<L.length-1){idx++;scrollTo(idx)}ui();return}
-    if(idx<L.length-1&&t>=L[idx+1][0]-0.05){idx++;scrollTo(idx)}
-  }
-  ui();
+    if(step){au.pause();playing=false;if(idx<L.length-1){idx++;scrollToLine(idx)}ui();return}
+    if(idx<L.length-1&&t>=L[idx+1][0]-0.05){idx++;scrollToLine(idx)}
+  }ui();
 });
-au.addEventListener('ended',()=>{playing=false;ui()});
-let voice=null;
-function pickVoice(){try{const v=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));voice=v.find(x=>/natural|google|samantha|aria|jenny/i.test(x.name))||v[0]||null}catch(e){}}
+au.addEventListener('ended',()=>{if(mode==='listen'&&playing)finishListen()});
+let voice=null;function pickVoice(){try{const v=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));voice=v.find(x=>/natural|google|samantha|aria|jenny/i.test(x.name))||v[0]||null}catch(e){}}
 try{speechSynthesis.onvoiceschanged=pickVoice;pickVoice()}catch(e){}
-function speakLine(){
-  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(lines[idx]);u.lang='en-US';if(voice)u.voice=voice;u.rate=speed;
-    u.onend=()=>{if(playing)setTimeout(afterLine,350)};speechSynthesis.speak(u)}catch(e){playing=false;ui();$('src').textContent='No voice available'}
-}
-function pop(w){const v=cur.vocab.find(x=>x[0].replace(/\s*\(.*?\)/,'').trim().toLowerCase()===w.toLowerCase());if(!v)return;const p=$('pop');p.innerHTML=`${esc(v[0])}<span dir="rtl">${esc(v[1])}</span>`;p.classList.remove('hide');clearTimeout(pop.t);pop.t=setTimeout(()=>p.classList.add('hide'),2600)}
-
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;level=b.dataset.l;store.set('level',level);tabs();list()});
-$('list').addEventListener('click',e=>{const b=e.target.closest('.item');if(b)open(b.dataset.id)});
-$('back').onclick=home;
+function speakLine(text,cb){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';if(voice)u.voice=voice;u.rate=speed;u.onend=cb;speechSynthesis.speak(u)}catch(e){cb&&cb()}}
+function playLine(i,cb){if(useTTS)return speakLine(lines[i],cb);const go2=()=>{const l=TM[cur.id].lines[i];segEnd=l[1]+0.05;segCb=cb;au.currentTime=l[0];au.playbackRate=speed;au.play().catch(()=>{segEnd=null;cb&&cb()})};if(ready)go2();else au.addEventListener('loadedmetadata',go2,{once:true})}
+function lineDur(i){if(useTTS)return lines[i].split(' ').length*0.45/speed;const l=TM[cur.id].lines[i];return(l[1]-l[0])/speed}
 $('rBody').addEventListener('click',e=>{
-  const k=e.target.closest('.kw');if(k){pop(k.dataset.w);return}
-  const s=e.target.closest('.s');if(s){go(+s.dataset.i)}
-  if(e.target.id==='doneB'){const d=new Date();done[cur.id]=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();store.set('done',done);e.target.textContent='✓ Read — well done!'}
-  if(e.target.id==='nextS')open(e.target.dataset.id);
+  const k=e.target.closest('.kw');if(k){const v=cur.vocab.find(x=>x[0].replace(/\s*\(.*?\)/,'').trim().toLowerCase()===k.dataset.w.toLowerCase());if(v)toast(`${esc(v[0])}<span dir="rtl">${esc(v[1])}</span>`);return}
+  const s=e.target.closest('.s');if(s&&mode==='listen')go(+s.dataset.i);
 });
-$('play').onclick=()=>playing?stop():start();
-$('prev').onclick=()=>go(idx-1,playing);
-$('next').onclick=()=>go(idx+1,playing);
-$('rep').onclick=()=>go(idx,true);
+$('play').onclick=()=>playing?stopAll():resume();
+$('prev').onclick=()=>go(idx-1,playing);$('next').onclick=()=>go(idx+1,playing);$('rep').onclick=()=>go(idx,true);
 $('spd').onclick=()=>{speed=SPEEDS[(SPEEDS.indexOf(speed)+1)%SPEEDS.length];store.set('speed',speed);au.playbackRate=speed;ui()};
-$('bar').onclick=e=>{if(!cur)return;const f=e.offsetX/e.currentTarget.clientWidth;const t=TM[cur.id];if(t&&au.duration){const tt=f*au.duration;let i=t.lines.findIndex(l=>l[1]>=tt);go(i<0?lines.length-1:i,playing)}else go(Math.round(f*(lines.length-1)),playing)};
+$('pbar').onclick=e=>{if(!cur)return;const f=e.offsetX/e.currentTarget.clientWidth,t=TM[cur.id];if(t&&au.duration){const tt=f*au.duration;let i=t.lines.findIndex(l=>l[1]>=tt);go(i<0?lines.length-1:i,playing)}else go(Math.round(f*(lines.length-1)),playing)};
 const tog=(id,fn)=>{$(id).onclick=()=>{const b=$(id),v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v);fn(v)}};
-tog('oLoop',v=>loop=v);tog('oStep',v=>step=v);tog('oBlur',v=>$('story').classList.toggle('blur',v));
-document.addEventListener('keydown',e=>{if($('reader').classList.contains('hide'))return;if(e.code==='Space'){e.preventDefault();playing?stop():start()}if(e.key==='ArrowRight')go(idx+1,playing);if(e.key==='ArrowLeft')go(idx-1,playing)});
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&D.find(s=>s.id===h))open(h)});
+tog('oLoop',v=>loop=v);tog('oStep',v=>step=v);tog('oBlur',v=>$('story')?.classList.toggle('blur',v));
 
-// ---- offline install ----
+/* shadow */
+let shMode=store.get('shMode','after'),shBlobs={};
+function rShadow(){
+  shBlobs={};
+  $('rBody').innerHTML=`<div class="tip" dir="rtl"><b>طريقة الظِّل:</b> استمع للجملة، ثم سجّل نفسك وأنت تقلّد الإيقاع والتنغيم، ثم قارن صوتك بالأصل. في وضع "Together" تتكلم مع الصوت في نفس الوقت، واستعمل السماعات.</div>
+  <div class="seg" id="shSeg"><button data-s="listen" aria-pressed="${shMode==='listen'}">1 · Listen &amp; whisper</button><button data-s="after" aria-pressed="${shMode==='after'}">2 · Repeat after</button><button data-s="with" aria-pressed="${shMode==='with'}">3 · Together</button></div>
+  <div class="shc"><div class="cnt"><span id="shN"></span><span id="shState"></span></div>
+    <div class="sent" id="shText"></div>
+    <div class="big"><button class="b1" id="shPlay"><span>▶</span>Listen</button><button class="b2" id="shRec"><span>●</span>Record</button><button class="b3" id="shCmp" disabled><span>⇆</span>Compare</button></div>
+    <div class="level"><i id="shLvl"></i></div>
+    <div class="nav2"><button class="btn line" id="shPrev">← Back</button><button class="btn" id="shNext">Next →</button></div>
+  </div>
+  <p class="sub" style="text-align:center">Speed: <button class="chip" id="shSpd">${speed}×</button></p>`;
+  $('shSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;shMode=b.dataset.s;store.set('shMode',shMode);$('shSeg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));shRender()};
+  $('shPlay').onclick=()=>{stopAll();$('shState').textContent='Listening…';playLine(idx,()=>{$('shState').textContent=shMode==='listen'?'Now whisper it · ردّد همساً':'Your turn · دورك'})};
+  $('shRec').onclick=shRecord;$('shCmp').onclick=shCompare;
+  $('shPrev').onclick=()=>{idx=Math.max(0,idx-1);shRender()};
+  $('shNext').onclick=()=>{if(idx>=lines.length-1){markProg(cur.id,'sh');act('shadow_'+cur.id);toast('Shadowing done! · <span>أحسنت! جرّب الآن "Retell"</span>');setMode('retell');return}idx++;shRender();setTimeout(()=>$('shPlay').click(),200)};
+  $('shSpd').onclick=()=>{speed=SPEEDS[(SPEEDS.indexOf(speed)+1)%SPEEDS.length];store.set('speed',speed);$('shSpd').textContent=speed+'×'};
+  shRender();
+}
+function shRender(){$('shN').textContent=`Sentence ${idx+1} / ${lines.length}`;$('shText').textContent=lines[idx];$('shState').textContent='';
+  $('shCmp').disabled=!shBlobs[idx];$('shRec').classList.toggle('hide',shMode==='listen');$('shCmp').classList.toggle('hide',shMode==='listen');
+  $('shNext').textContent=idx>=lines.length-1?'Finish ✓':'Next →'}
+async function shRecord(){
+  const b=$('shRec');if(b.classList.contains('on')){const blob=await Rec.stop();b.classList.remove('on');b.innerHTML='<span>●</span>Record';$('shLvl').style.width='0';if(blob){shBlobs[idx]=blob;$('shCmp').disabled=false;act('shadowLines');shCompare()}return}
+  stopAll();try{await Rec.start($('shLvl'))}catch(e){return micError(e)}
+  b.classList.add('on');b.innerHTML='<span>■</span>Stop';$('shState').textContent='Recording… · يسجّل';
+  const limit=lineDur(idx)*1.8+1.5;
+  if(shMode==='with'){playLine(idx,()=>setTimeout(()=>{if(b.classList.contains('on'))shRecord()},600))}
+  else setTimeout(()=>{if(b.classList.contains('on')&&Rec.mr&&performance.now()-Rec.t0>=limit*1000-50)shRecord()},limit*1000);
+}
+function shCompare(){const bl=shBlobs[idx];if(!bl)return;stopAll();$('shState').textContent='Original…';playLine(idx,()=>{$('shState').textContent='You…';playBlob(bl);au2.onended=()=>{$('shState').textContent='Again? Or Next →'}})}
+
+/* retell */
+let rtTimer=0,rtRound=0,rtRes=[];
+function rRetell(){
+  const s=cur,T=LV[s.level].rt;rtRound=0;rtRes=[];
+  const keys=[...new Set([...s.vocab.map(v=>v[0].replace(/\s*\(.*?\)/,'').trim())])].slice(0,9);
+  $('rBody').innerHTML=`<div class="tip" dir="rtl"><b>أعِد القصة بكلامك 3 مرات.</b> في كل مرة يصبح الوقت أقصر، فتتكلم أسرع وتتوقف أقل. لا تحفظ النص ولا تتوقف لتصحيح الأخطاء. استعمل الكلمات أسفله كمساعدة.</div>
+  <div class="box"><h3>Key words · <span class="ar">كلمات مساعدة</span></h3><div class="keys">${keys.map(k=>`<span>${esc(k)}</span>`).join('')}</div>
+    <details><summary>Show the story again (first round only)</summary><p style="font-family:Literata;color:var(--ink)">${esc(lines.join(' '))}</p></details></div>
+  <div class="rounds" id="rtR">${T.map((t,i)=>`<div data-i="${i}">Round ${i+1}<b>${fmt(t)}</b><span class="r"></span></div>`).join('')}</div>
+  <div class="card" style="text-align:center"><div class="timer" id="rtT">${fmt(T[0])}</div><div class="level"><i id="rtLvl"></i></div>
+    <button class="btn rec wide" id="rtGo">● Start round 1</button><p class="sub" id="rtHint" style="margin-top:8px">Retell to an imaginary friend. Begin with: “This story is about…”</p></div>
+  <div id="rtOut"></div>`;
+  $('rtGo').onclick=rtToggle;rtMark();
+}
+function rtMark(){document.querySelectorAll('#rtR div').forEach(d=>{const i=+d.dataset.i;d.classList.toggle('cur',i===rtRound);d.classList.toggle('fin',i<rtRound)})}
+async function rtToggle(){
+  const T=LV[cur.level].rt,b=$('rtGo');
+  if(b.dataset.on){clearInterval(rtTimer);b.dataset.on='';b.disabled=true;b.textContent='Analysing…';const blob=await Rec.stop();$('rtLvl').style.width='0';
+    const a=await analyze(blob);rtRes[rtRound]={blob,a};act('speakSec',a?.speechSec||0);
+    document.querySelector(`#rtR div[data-i="${rtRound}"] .r`).textContent=a?`${a.speak}% · ${a.pauses} pauses`:'';
+    rtRound++;rtMark();rtShow();b.disabled=false;
+    if(rtRound<3){$('rtT').textContent=fmt(T[rtRound]);b.textContent=`● Start round ${rtRound+1}`;$('rtHint').textContent=rtRound===1?'Same story, less time. Keep going even if you make mistakes.':'Last round! Fast and smooth.'}
+    else{b.textContent='↻ Do it again';$('rtT').textContent=fmt(T[0]);markProg(cur.id,'rt');markDone(cur.id);act('retell_'+cur.id);
+      DB.put({id:Date.now(),date:today(),type:'Retell',story:cur.id,prompt:`Retell: ${cur.title}`,blob:rtRes[2].blob,a:rtRes[2].a}).catch(()=>{});
+      $('rtHint').textContent='Saved to your Diary · حُفظت الجولة الأخيرة في يومياتك';rtRound=0;rtMark()}
+    return}
+  if(rtRound===0&&rtRes.length===3){rtRes=[];$('rtOut').innerHTML='';document.querySelectorAll('#rtR .r').forEach(x=>x.textContent='')}
+  stopAll();try{await Rec.start($('rtLvl'))}catch(e){return micError(e)}
+  b.dataset.on='1';b.textContent='■ Stop';let left=T[rtRound];$('rtT').textContent=fmt(left);
+  rtTimer=setInterval(()=>{left--;$('rtT').textContent=fmt(left);if(left<=0)rtToggle()},1000);
+}
+function rtShow(){
+  const ok=rtRes.filter(x=>x&&x.a);if(!ok.length)return;const mx=Math.max(...ok.map(x=>x.a.pauses),1);
+  $('rtOut').innerHTML=`<div class="res"><h3 style="margin:0">Your fluency · <span class="ar">طلاقتك</span></h3>
+  <div class="bars">${rtRes.map((x,i)=>x&&x.a?`<div><span>Round ${i+1}</span><i style="width:${Math.max(4,x.a.speak)}%"></i><span>${x.a.speak}%</span></div>`:'').join('')}</div>
+  <p class="sub" style="margin:6px 0 0">Bars = time filled with your voice. The story narrator scores about 70–75%. Long pauses: ${rtRes.map(x=>x?.a?x.a.pauses:'–').join(' → ')}</p>
+  <div class="row" style="margin-top:8px">${rtRes.map((x,i)=>x?`<button class="chip" data-p="${i}">▶ Round ${i+1}</button>`:'').join('')}</div></div>`;
+  $('rtOut').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>playBlob(rtRes[+b.dataset.p].blob));
+}
+
+/* check + talk */
+function rCheck(){
+  const s=cur,ph=PH.filter(p=>p.story===s.id);
+  $('rBody').innerHTML=`<div class="box"><h3>Questions · <span class="ar">أسئلة الفهم</span></h3><p class="sub" style="margin-top:-4px">Answer each one out loud first, then check. · أجب بصوتك أولاً.</p><ol>${s.questions.map(q=>`<li>${esc(q[0])}<details><summary>Show answer</summary><p>${esc(q[1])}</p></details></li>`).join('')}</ol></div>
+  <div class="box"><h3>Useful phrases · <span class="ar">عبارات مفيدة</span></h3><div class="plist">${ph.map(p=>`<div class="pl"><button data-pp="${p.id}" aria-label="Play">▶</button><span class="e">${esc(p.en)}<br><span class="a ar" dir="rtl">${esc(p.ar)}</span></span></div>`).join('')}</div></div>
+  <div class="box"><h3>Talk · <span class="ar">تكلّم لمدة دقيقة</span></h3><p class="prompt">${esc(s.talk)}</p>
+    <div class="timer" id="tkT">1:00</div><div class="level"><i id="tkLvl"></i></div>
+    <button class="btn rec wide" id="tkGo">● Record my answer</button><div id="tkOut"></div></div>
+  <button class="btn wide" id="doneB" style="margin:8px 0">${done[s.id]?'✓ Story finished':'Mark story as finished'}</button>
+  ${D[D.indexOf(s)+1]?`<button class="btn line wide" id="nextS">Next story: ${esc(D[D.indexOf(s)+1].title)} →</button>`:''}`;
+  $('rBody').querySelectorAll('[data-pp]').forEach(b=>b.onclick=()=>playPhrase(b.dataset.pp));
+  $('doneB').onclick=()=>{markDone(s.id);$('doneB').textContent='✓ Story finished — phrases added';toast('Phrases added to your review · <span>أُضيفت العبارات للمراجعة</span>');updateDueDot()};
+  if($('nextS'))$('nextS').onclick=()=>open(D[D.indexOf(s)+1].id,'listen');
+  let tk=0;$('tkGo').onclick=async()=>{const b=$('tkGo');
+    if(b.dataset.on){clearInterval(rtTimer);b.dataset.on='';b.disabled=true;b.textContent='Analysing…';const blob=await Rec.stop();$('tkLvl').style.width='0';const a=await analyze(blob);act('speakSec',a?.speechSec||0);act('talk_'+s.id);
+      await DB.put({id:Date.now(),date:today(),type:'Talk',story:s.id,prompt:s.talk,blob,a}).catch(()=>{});
+      $('tkOut').innerHTML=meters(a)+`<div class="row"><button class="chip" id="tkPlay">▶ Listen to myself</button><span class="sub">Saved to Diary</span></div>`;$('tkPlay').onclick=()=>playBlob(blob);b.disabled=false;b.textContent='● Record again';return}
+    stopAll();try{await Rec.start($('tkLvl'))}catch(e){return micError(e)}
+    b.dataset.on='1';b.textContent='■ Stop';tk=60;$('tkT').textContent=fmt(tk);rtTimer=setInterval(()=>{tk--;$('tkT').textContent=fmt(tk);if(tk<=0)$('tkGo').click()},1000)};
+}
+
+/* ---------- PHRASES (spaced review) ---------- */
+const INT=[0,1,3,7,14,30,60],NEWMAX=10;
+let rq=[],rqi=0,rShown=false,again=new Set();
+function unlocked(){return PH.filter(p=>done[p.story])}
+function dueQueue(){const srs=store.get('srs',{}),t=today(),L=log[t]||{};
+  const due=unlocked().filter(p=>srs[p.id]&&srs[p.id].d<=t);
+  const fresh=unlocked().filter(p=>!srs[p.id]).slice(0,Math.max(0,NEWMAX-(L.newp||0)));
+  return[...due,...fresh]}
+function updateDueDot(){const n=dueQueue().length,e=$('nDue');e.textContent=n;e.classList.toggle('hide',!n)}
+function playPhrase(id){try{au2.pause();au2.src=PP(id);au2.play().catch(()=>{const p=PH.find(x=>x.id===id);p&&speakLine(p.en,()=>{})})}catch(e){}}
+function renderPhrases(){
+  const srs=store.get('srs',{}),u=unlocked();
+  rq=dueQueue();rqi=0;rShown=false;again=new Set();
+  $('pDue').textContent=rq.length;$('pLearn').textContent=u.filter(p=>srs[p.id]&&srs[p.id].b<3).length;$('pKnown').textContent=u.filter(p=>srs[p.id]&&srs[p.id].b>=3).length;
+  $('plist').innerHTML=u.length?u.map(p=>`<div class="pl"><button data-pp="${p.id}" aria-label="Play">▶</button><span class="e">${esc(p.en)}<br><span class="a ar" dir="rtl">${esc(p.ar)}</span></span><span class="lvl">${srs[p.id]?(srs[p.id].b>=3?'known':'box '+srs[p.id].b):'new'}</span></div>`).join(''):'<p class="sub">Finish your first story to unlock its phrases. · أنهِ قصة لتظهر عباراتها هنا.</p>';
+  $('plist').querySelectorAll('[data-pp]').forEach(b=>b.onclick=()=>playPhrase(b.dataset.pp));
+  rCard();
+}
+function rCard(){
+  const box=$('review');
+  if(!rq.length||rqi>=rq.length){box.innerHTML=`<div class="pcard"><div style="font-size:40px">✓</div><b>${unlocked().length?'All done for today!':'No phrases yet'}</b><p class="sub ar" dir="rtl">${unlocked().length?'عُد غداً لمراجعة جديدة.':'أنهِ قصة (Check ← Mark story as finished) لتبدأ.'}</p></div>`;updateDueDot();return}
+  const p=rq[rqi],s=D.find(x=>x.id===p.story);
+  box.innerHTML=`<div class="pcard"><div class="sub">${rqi+1} / ${rq.length}</div><div class="ar" dir="rtl">${esc(p.ar)}</div><div class="from">from “${esc(s.title)}”</div>
+    <p class="sub" style="margin-top:14px">Say it in English — out loud! · قُلها بالإنجليزية بصوت عالٍ</p>
+    <div id="rAns" class="${rShown?'':'hide'}"><div class="en">${esc(p.en)}</div><div class="row" style="justify-content:center;margin-top:10px"><button class="chip" id="rPlay">▶ Listen</button></div>
+      <div class="grades"><button class="g0" data-g="0">Again<small>نسيت</small></button><button class="g1" data-g="1">Hard<small>صعب</small></button><button class="g2" data-g="2">Good<small>جيد</small></button><button class="g3" data-g="3">Easy<small>سهل</small></button></div></div>
+    <button class="btn wide ${rShown?'hide':''}" id="rShow" style="margin-top:12px">Show answer</button></div>`;
+  $('rShow').onclick=()=>{rShown=true;$('rAns').classList.remove('hide');$('rShow').classList.add('hide');playPhrase(p.id)};
+  $('rPlay').onclick=()=>playPhrase(p.id);
+  box.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>grade(p,+b.dataset.g));
+}
+function grade(p,g){
+  const srs=store.get('srs',{}),t=today(),e=srs[p.id];
+  if(!e){act('newp')}
+  let b=e?e.b:0;
+  if(g===0){b=0;if(!again.has(p.id)){again.add(p.id);rq.push(p)}}else if(g===1)b=Math.max(1,b);else if(g===2)b=Math.min(6,b+1);else b=Math.min(6,b+2);
+  srs[p.id]={b,d:g===0?t:addDays(t,g===1?1:INT[b])};store.set('srs',srs);act('review');
+  rqi++;rShown=false;rCard();
+  const u=unlocked();$('pDue').textContent=Math.max(0,rq.length-rqi);$('pLearn').textContent=u.filter(x=>srs[x.id]&&srs[x.id].b<3).length;$('pKnown').textContent=u.filter(x=>srs[x.id]&&srs[x.id].b>=3).length;
+}
+
+/* ---------- DIARY ---------- */
+const PROMPTS=['Introduce yourself to a new client in one minute.','Explain what you do and who you help.','Describe your typical day from morning to night.','Tell me about a problem you solved recently.','What are your goals for the next six months?','Describe your city to someone who has never visited.','Talk about a mistake you made and what you learned.','Explain how automation can help a small business.','A client says your price is too high. Answer him.','What did you learn this week?','Describe your ideal workday in five years.','Tell the story of how you started your shop.'];
+function weekNo(){const d=new Date(),o=new Date(d.getFullYear(),0,1);return Math.floor((d-o)/604800000)}
+function renderDiary(){
+  const pr=PROMPTS[weekNo()%PROMPTS.length];
+  $('wk').innerHTML=`<h3 style="margin:0;font-size:14px;color:var(--c)">This week's minute · <span class="ar">دقيقة هذا الأسبوع</span></h3><p class="prompt">${esc(pr)}</p>
+    <div class="timer" id="dkT">1:00</div><div class="level"><i id="dkLvl"></i></div><button class="btn rec wide" id="dkGo">● Record one minute</button><div id="dkOut"></div>`;
+  let t=60;$('dkGo').onclick=async()=>{const b=$('dkGo');
+    if(b.dataset.on){clearInterval(rtTimer);b.dataset.on='';b.disabled=true;b.textContent='Analysing…';const blob=await Rec.stop();$('dkLvl').style.width='0';const a=await analyze(blob);act('speakSec',a?.speechSec||0);
+      await DB.put({id:Date.now(),date:today(),type:'Weekly',prompt:pr,blob,a}).catch(()=>{});b.disabled=false;b.textContent='● Record again';$('dkOut').innerHTML=meters(a);listEntries();return}
+    stopAll();try{await Rec.start($('dkLvl'))}catch(e){return micError(e)}
+    b.dataset.on='1';b.textContent='■ Stop';t=60;$('dkT').textContent=fmt(t);rtTimer=setInterval(()=>{t--;$('dkT').textContent=fmt(t);if(t<=0)$('dkGo').click()},1000)};
+  listEntries();
+}
+async function listEntries(){
+  let all=[];try{all=(await DB.all()).sort((a,b)=>b.id-a.id)}catch(e){}
+  const wk=all.filter(x=>x.type==='Weekly');
+  if(wk.length>=2){const f=wk[wk.length-1],l=wk[0];
+    $('cmpBox').innerHTML=`<div class="card"><h3 style="margin:0 0 6px;font-size:14px;color:var(--c)">First vs latest · <span class="ar">الأول مقابل الأخير</span></h3><div class="cmp">
+      <div><b>${esc(f.date)}</b>${meters(f.a)}<button class="chip" data-id="${f.id}">▶ Play</button></div>
+      <div><b>${esc(l.date)}</b>${meters(l.a)}<button class="chip" data-id="${l.id}">▶ Play</button></div></div></div>`}else $('cmpBox').innerHTML='';
+  $('entries').innerHTML=all.length?all.map(x=>`<div class="ent"><div class="h"><span>${esc(x.type)}</span><small>${esc(x.date)}</small></div><div class="p">${esc(x.prompt||'')}</div>${meters(x.a)}<div class="row"><button class="chip" data-id="${x.id}">▶ Play</button><button class="chip" data-del="${x.id}">Delete</button></div></div>`).join(''):'<p class="sub">No recordings yet. Your retells, talks and weekly minutes appear here.</p>';
+  const byId=Object.fromEntries(all.map(x=>[x.id,x]));
+  document.querySelectorAll('#vDiary [data-id]').forEach(b=>b.onclick=()=>playBlob(byId[b.dataset.id].blob));
+  document.querySelectorAll('#vDiary [data-del]').forEach(b=>{b.onclick=async()=>{if(b.dataset.sure){await DB.del(+b.dataset.del);listEntries()}else{b.dataset.sure=1;b.textContent='Tap again to delete'}}});
+}
+
+/* ---------- offline ---------- */
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+function allFiles(){return[...D.filter(s=>TM[s.id]).map(s=>AP(s.id)),...PH.map(p=>PP(p.id))]}
 async function offState(){
   if(!('caches' in window)){$('off').classList.add('hide');return}
-  try{const c=await caches.open('ssbg-audio-v1');const k=await c.keys();const n=D.filter(s=>TM[s.id]).length;
-    if(n&&k.length>=n){$('offTitle').textContent='Ready offline ✓';$('offAr').textContent='كل القصص محفوظة على هاتفك';$('offBtn').classList.add('hide')}
-    else if(k.length){$('offBtn').textContent=`Download the rest · ${n-k.length} left`}
+  try{const c=await caches.open('ssbg-audio-v1');const have=new Set((await c.keys()).map(r=>new URL(r.url).pathname.split('/').slice(-2).join('/')));const need=allFiles();const miss=need.filter(f=>!have.has(f)).length;
+    if(!miss){$('offTitle').textContent='Ready offline ✓';$('offAr').textContent='كل القصص والعبارات محفوظة على هاتفك';$('offBtn').classList.add('hide')}
+    else if(miss<need.length)$('offBtn').textContent=`Download the rest · ${miss} files`;
   }catch(e){}
 }
-$('offBtn').onclick=async()=>{
-  const b=$('offBtn');b.disabled=true;$('offBar').classList.remove('hide');
-  try{
-    const c=await caches.open('ssbg-audio-v1');const ids=D.filter(s=>TM[s.id]).map(s=>s.id);let n=0,fail=0;
-    for(const id of ids){const u=new URL(AP(id),location.href).href;
-      if(!(await c.match(u))){try{const r=await fetch(u,{cache:'reload'});if(r.ok)await c.put(u,r);else fail++}catch(e){fail++}}
-      n++;$('offI').style.width=(n/ids.length*100)+'%';b.textContent=`Downloading ${n}/${ids.length}`}
-    if(fail){b.disabled=false;b.textContent=`Retry (${fail} failed)`}else{await offState()}
-  }catch(e){b.disabled=false;b.textContent='Try again'}
-};
-fetch('data.json').then(r=>r.json()).then(j=>{D=j.stories;TM=j.timings||{};
-  if(!LV[level])level='A0';offState();const h=location.hash.slice(1);if(h&&D.find(s=>s.id===h))open(h);else home();
-}).catch(()=>{$('list').textContent='Could not load the stories. Please reload the page.'});
+$('offBtn').onclick=async()=>{const b=$('offBtn');b.disabled=true;$('offBar').classList.remove('hide');
+  try{const c=await caches.open('ssbg-audio-v1');const files=allFiles();let n=0,fail=0;
+    for(const f of files){const u=new URL(f,location.href).href;if(!(await c.match(u))){try{const r=await fetch(u,{cache:'reload'});if(r.ok)await c.put(u,r);else fail++}catch(e){fail++}}n++;$('offI').style.width=(n/files.length*100)+'%';b.textContent=`Downloading ${n}/${files.length}`}
+    if(fail){b.disabled=false;b.textContent=`Retry (${fail} failed)`}else offState()}catch(e){b.disabled=false;b.textContent='Try again'}};
+
+/* ---------- boot ---------- */
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&D.find(s=>s.id===h)&&(!cur||cur.id!==h))open(h)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode!=='listen')stopAll()});
+fetch('data.json').then(r=>r.json()).then(j=>{D=j.stories;TM=j.timings||{};PH=j.phrases||[];if(!LV[level])level='A0';
+  offState();const h=location.hash.slice(1);if(h&&D.find(s=>s.id===h))open(h);else show('vToday')})
+.catch(()=>{document.body.insertAdjacentHTML('afterbegin','<p style="padding:20px">Could not load the stories. Please reload.</p>')});
 }
 </script>
 </body>
