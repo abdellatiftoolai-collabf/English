@@ -133,6 +133,7 @@ h2.sec{font:900 22px/1.2 Nunito;margin:22px 0 4px}
     <p class="sub ar" dir="rtl">اقرأ المعنى بالعربية، قل العبارة بالإنجليزية بصوت عالٍ، ثم تحقّق. العبارات تعود حسب درجة تذكّرك لها.</p>
     <div class="pstats"><div><b id="pDue">0</b>due today</div><div><b id="pLearn">0</b>learning</div><div><b id="pKnown">0</b>known</div></div>
     <div id="review"></div>
+    <div id="weakBox"></div>
     <h2 class="sec" style="font-size:18px">All your phrases</h2>
     <p class="sub">Phrases are added when you finish a story.</p>
     <div class="plist" id="plist"></div>
@@ -213,7 +214,21 @@ h2.sec{font:900 22px/1.2 Nunito;margin:22px 0 4px}
 .shc{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:20px 18px;margin:14px 0}
 .shc .cnt{color:var(--mut);font-weight:800;font-size:13px;display:flex;justify-content:space-between}
 .shc .sent{font:600 23px/1.5 Literata,serif;margin:14px 0 18px;min-height:3em}
-.shc .big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.shc .big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.b4{background:light-dark(#efe7fb,#2a1f3d);color:#7A4CC2}
+.b4.on{animation:pulse 1s infinite}
+.pron{border-radius:16px;padding:12px 14px;margin:12px 0 0;background:var(--soft)}
+.pron .sc{display:flex;align-items:center;gap:12px}
+.pron .num{font:900 30px/1 Nunito;font-variant-numeric:tabular-nums}
+.pron .msg{font-weight:800;line-height:1.3}.pron .msg small{display:block;font-weight:600;color:var(--mut)}
+.pron .ws{font:600 20px/1.7 Literata,serif;margin-top:8px}
+.pron .ws span{border-radius:6px;padding:0 3px}
+.w-ok{color:var(--ok)}.w-near{color:#c07a12;background:light-dark(#fff1dc,#3a2c14)}.w-miss{color:var(--red);background:light-dark(#fde8e8,#3a1d1f);text-decoration:underline wavy 1.5px}
+.pron .heard{color:var(--mut);font-size:14px;margin-top:6px}
+.pron .live{color:var(--mut);font-style:italic;font-size:15px}
+.weak{display:flex;flex-wrap:wrap;gap:6px}
+.weak button{min-height:40px;padding:0 12px;border-radius:12px;background:light-dark(#fde8e8,#3a1d1f);color:var(--red);font-weight:800}
+.weak button small{color:var(--mut);font-weight:700;margin-left:4px}
 .shc .big button{min-height:72px;border-radius:18px;font-weight:900;font-size:14px;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .shc .big button span{font-size:22px}
 .b1{background:var(--soft);color:var(--c)}.b2{background:var(--red);color:#fff}.b3{background:light-dark(#e3f5ea,#163124);color:var(--ok)}
@@ -471,20 +486,21 @@ function rShadow(){
   <div class="seg" id="shSeg"><button data-s="listen" aria-pressed="${shMode==='listen'}">1 · Listen &amp; whisper</button><button data-s="after" aria-pressed="${shMode==='after'}">2 · Repeat after</button><button data-s="with" aria-pressed="${shMode==='with'}">3 · Together</button></div>
   <div class="shc"><div class="cnt"><span id="shN"></span><span id="shState"></span></div>
     <div class="sent" id="shText"></div>
-    <div class="big"><button class="b1" id="shPlay"><span>▶</span>Listen</button><button class="b2" id="shRec"><span>●</span>Record</button><button class="b3" id="shCmp" disabled><span>⇆</span>Compare</button></div>
+    <div class="big"><button class="b1" id="shPlay"><span>▶</span>Listen</button><button class="b2" id="shRec"><span>●</span>Record</button><button class="b3" id="shCmp" disabled><span>⇆</span>Compare</button><button class="b4" id="shPron"><span>🎯</span>Check</button></div>
+    <div id="shPronOut"></div>
     <div class="level"><i id="shLvl"></i></div>
     <div class="nav2"><button class="btn line" id="shPrev">← Back</button><button class="btn" id="shNext">Next →</button></div>
   </div>
   <p class="sub" style="text-align:center">Speed: <button class="chip" id="shSpd">${speed}×</button></p>`;
   $('shSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;shMode=b.dataset.s;store.set('shMode',shMode);$('shSeg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));shRender()};
   $('shPlay').onclick=()=>{stopAll();$('shState').textContent='Listening…';playLine(idx,()=>{$('shState').textContent=shMode==='listen'?'Now whisper it · ردّد همساً':'Your turn · دورك'})};
-  $('shRec').onclick=shRecord;$('shCmp').onclick=shCompare;
+  $('shRec').onclick=shRecord;$('shCmp').onclick=shCompare;$('shPron').onclick=()=>checkSay(lines[idx],$('shPron'),$('shPronOut'),r=>{const p=store.get('pron',{});p[cur.id]=p[cur.id]||{};p[cur.id][idx]=Math.max(p[cur.id][idx]||0,r.score);store.set('pron',p)});
   $('shPrev').onclick=()=>{idx=Math.max(0,idx-1);shRender()};
-  $('shNext').onclick=()=>{if(idx>=lines.length-1){markProg(cur.id,'sh');act('shadow_'+cur.id);toast('Shadowing done! · <span>أحسنت! جرّب الآن "Retell"</span>');setMode('retell');return}idx++;shRender();setTimeout(()=>$('shPlay').click(),200)};
+  $('shNext').onclick=()=>{if(idx>=lines.length-1){markProg(cur.id,'sh');act('shadow_'+cur.id);const pv=Object.values((store.get('pron',{}))[cur.id]||{});toast((pv.length?`Pronunciation average: ${Math.round(pv.reduce((a,b)=>a+b,0)/pv.length)}% · `:'')+'Shadowing done! · <span>أحسنت! جرّب الآن "Retell"</span>',4000);setMode('retell');return}idx++;shRender();setTimeout(()=>$('shPlay').click(),200)};
   $('shSpd').onclick=()=>{speed=SPEEDS[(SPEEDS.indexOf(speed)+1)%SPEEDS.length];store.set('speed',speed);$('shSpd').textContent=speed+'×'};
   shRender();
 }
-function shRender(){$('shN').textContent=`Sentence ${idx+1} / ${lines.length}`;$('shText').textContent=lines[idx];$('shState').textContent='';
+function shRender(){$('shPronOut').innerHTML='';$('shPron').classList.toggle('hide',shMode==='listen');$('shN').textContent=`Sentence ${idx+1} / ${lines.length}`;$('shText').textContent=lines[idx];$('shState').textContent='';
   $('shCmp').disabled=!shBlobs[idx];$('shRec').classList.toggle('hide',shMode==='listen');$('shCmp').classList.toggle('hide',shMode==='listen');
   $('shNext').textContent=idx>=lines.length-1?'Finish ✓':'Next →'}
 async function shRecord(){
@@ -574,6 +590,7 @@ function renderPhrases(){
   $('pDue').textContent=rq.length;$('pLearn').textContent=u.filter(p=>srs[p.id]&&srs[p.id].b<3).length;$('pKnown').textContent=u.filter(p=>srs[p.id]&&srs[p.id].b>=3).length;
   $('plist').innerHTML=u.length?u.map(p=>`<div class="pl"><button data-pp="${p.id}" aria-label="Play">▶</button><span class="e">${esc(p.en)}<br><span class="a ar" dir="rtl">${esc(p.ar)}</span></span><span class="lvl">${srs[p.id]?(srs[p.id].b>=3?'known':'box '+srs[p.id].b):'new'}</span></div>`).join(''):'<p class="sub">Finish your first story to unlock its phrases. · أنهِ قصة لتظهر عباراتها هنا.</p>';
   $('plist').querySelectorAll('[data-pp]').forEach(b=>b.onclick=()=>playPhrase(b.dataset.pp));
+  renderWeak();
   rCard();
 }
 function rCard(){
@@ -582,11 +599,13 @@ function rCard(){
   const p=rq[rqi],s=D.find(x=>x.id===p.story);
   box.innerHTML=`<div class="pcard"><div class="sub">${rqi+1} / ${rq.length}</div><div class="ar" dir="rtl">${esc(p.ar)}</div><div class="from">from “${esc(s.title)}”</div>
     <p class="sub" style="margin-top:14px">Say it in English — out loud! · قُلها بالإنجليزية بصوت عالٍ</p>
+    <button class="btn ghost wide ${rShown?'hide':''}" id="rSay" style="margin-top:4px">🎤 Say it — check me</button><div id="rPron" style="text-align:left"></div>
     <div id="rAns" class="${rShown?'':'hide'}"><div class="en">${esc(p.en)}</div><div class="row" style="justify-content:center;margin-top:10px"><button class="chip" id="rPlay">▶ Listen</button></div>
       <div class="grades"><button class="g0" data-g="0">Again<small>نسيت</small></button><button class="g1" data-g="1">Hard<small>صعب</small></button><button class="g2" data-g="2">Good<small>جيد</small></button><button class="g3" data-g="3">Easy<small>سهل</small></button></div></div>
     <button class="btn wide ${rShown?'hide':''}" id="rShow" style="margin-top:12px">Show answer</button></div>`;
-  $('rShow').onclick=()=>{rShown=true;$('rAns').classList.remove('hide');$('rShow').classList.add('hide');playPhrase(p.id)};
+  $('rShow').onclick=()=>{rShown=true;$('rAns').classList.remove('hide');$('rShow').classList.add('hide');$('rSay').classList.add('hide');playPhrase(p.id)};
   $('rPlay').onclick=()=>playPhrase(p.id);
+  $('rSay').onclick=()=>checkSay(p.en,$('rSay'),$('rPron'),r=>{rShown=true;$('rAns').classList.remove('hide');$('rShow').classList.add('hide');$('rSay').classList.add('hide');const g=r.score>=90?'2':r.score>=60?'1':'0';box.querySelector(`[data-g="${g}"]`)?.focus();box.querySelector(`[data-g="${g}"]`)?.style.setProperty('outline','3px solid currentColor');setTimeout(()=>playPhrase(p.id),400)});
   box.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>grade(p,+b.dataset.g));
 }
 function grade(p,g){
@@ -598,6 +617,62 @@ function grade(p,g){
   rqi++;rShown=false;rCard();
   const u=unlocked();$('pDue').textContent=Math.max(0,rq.length-rqi);$('pLearn').textContent=u.filter(x=>srs[x.id]&&srs[x.id].b<3).length;$('pKnown').textContent=u.filter(x=>srs[x.id]&&srs[x.id].b>=3).length;
 }
+
+
+/* ---------- PRONUNCIATION CHECK (speech recognition, needs internet) ---------- */
+const STOP=new Set('the and but for not you are was his her its our out has had did can will with from that this they them then than were been have what when who how all any one two too very just also into onto over some she him'.split(' '));
+const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
+const ONES=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'],TENS=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+function numWords(n){n=+n;if(n<20)return ONES[n];if(n<100)return TENS[Math.floor(n/10)]+(n%10?' '+ONES[n%10]:'');if(n<1000)return ONES[Math.floor(n/100)]+' hundred'+(n%100?' '+numWords(n%100):'');if(n<1e6)return numWords(Math.floor(n/1000))+' thousand'+(n%1000?' '+numWords(n%1000):'');return String(n)}
+const CONTR={"can't":"can not","cannot":"can not","won't":"will not","n't":" not","'re":" are","'m":" am","'ll":" will","'ve":" have","'d":" would","let's":"let us","it's":"it is","that's":"that is","what's":"what is","there's":"there is","he's":"he is","she's":"she is","here's":"here is","who's":"who is"};
+function norm(t){t=t.toLowerCase().replace(/[’‘`]/g,"'").replace(/(\d+)%/g,'$1 percent').replace(/\$(\d+)/g,'$1 dollars').replace(/(\d),(\d)/g,'$1$2');
+  for(const [k,v] of Object.entries(CONTR))t=t.split(k).join(v);
+  t=t.replace(/\b\d+\b/g,m=>numWords(m)).replace(/-/g,' ').replace(/[^a-z' ]/g,' ').replace(/'s\b/g,'s').replace(/'/g,'');
+  return t.split(/\s+/).filter(Boolean)}
+function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+function align(tw,hw){ // word-level alignment, returns status per target word
+  const m=tw.length,n=hw.length,sim=(a,b)=>a===b?1:(lev(a,b)<=Math.max(1,Math.floor(a.length/4))?0.6:0);
+  const S=Array.from({length:m+1},()=>new Array(n+1).fill(0));
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)S[i][j]=Math.max(S[i-1][j],S[i][j-1],S[i-1][j-1]+sim(tw[i-1],hw[j-1]));
+  const st=new Array(m).fill('miss');let i=m,j=n;
+  while(i>0&&j>0){const s=sim(tw[i-1],hw[j-1]);if(s>0&&S[i][j]===S[i-1][j-1]+s){st[i-1]=s===1?'ok':'near';i--;j--}else if(S[i-1][j]>=S[i][j-1])i--;else j--}
+  return st}
+function compare(target,alts){
+  const tw=norm(target);let best=null;
+  for(const h of alts){const st=align(tw,norm(h));const sc=Math.round(st.reduce((a,x)=>a+(x==='ok'?1:x==='near'?0.6:0),0)/Math.max(tw.length,1)*100);if(!best||sc>best.score)best={score:sc,st,heard:h}}
+  // map statuses back onto display words
+  const disp=target.split(/\s+/),out=[];let k=0;
+  for(const w of disp){const n=norm(w).length;const sts=best.st.slice(k,k+n);k+=n;const s=!n?'ok':sts.every(x=>x==='ok')?'ok':sts.some(x=>x==='miss')?'miss':'near';out.push({w,s})}
+  return{...best,words:out}}
+function listen(onInterim){return new Promise((res,rej)=>{
+  if(!SRC)return rej(new Error('nosr'));if(!navigator.onLine)return rej(new Error('offline'));
+  Rec.release();const r=new SRC();r.lang='en-US';r.interimResults=true;r.maxAlternatives=5;r.continuous=false;
+  let alts=[],done2=false;const fin=()=>{if(done2)return;done2=true;clearTimeout(to);res(alts)};
+  r.onresult=e=>{const res0=e.results[e.results.length-1];if(res0.isFinal){alts=[...res0].map(x=>x.transcript);try{r.stop()}catch(_){}}else onInterim&&onInterim(res0[0].transcript)};
+  r.onerror=e=>{if(done2)return;done2=true;clearTimeout(to);rej(new Error(e.error||'error'))};
+  r.onend=fin;const to=setTimeout(()=>{try{r.stop()}catch(_){}},15000);
+  try{r.start()}catch(e){rej(e)}listen.cur=r})}
+async function checkSay(target,btn,out,after){
+  if(btn.classList.contains('on')){try{listen.cur?.stop()}catch(e){}return}
+  stopAll();btn.classList.add('on');const old=btn.innerHTML;btn.innerHTML=btn.classList.contains('btn')?'🎤 Listening… tap to stop':'<span>🎤</span>Speak';
+  out.innerHTML='<div class="pron"><div class="live">Speak now… · تكلّم الآن</div></div>';
+  try{const alts=await listen(t=>{const l=out.querySelector('.live');if(l)l.textContent=t});
+    btn.classList.remove('on');btn.innerHTML=old;
+    if(!alts.length){out.innerHTML='<div class="pron"><div class="msg">I didn\'t hear anything. Try again, a bit louder.<small dir="rtl">لم أسمع شيئاً. حاول مرة أخرى بصوت أعلى.</small></div></div>';return}
+    const r=compare(target,alts);act('pronChecks');
+    const miss=store.get('miss',{});r.words.forEach(x=>{if(x.s==='miss'){const k=norm(x.w).join(' ');if(k&&k.length>2&&!STOP.has(k))miss[k]=(miss[k]||0)+1}});store.set('miss',miss);
+    const col=r.score>=90?'var(--ok)':r.score>=60?'#c07a12':'var(--red)';
+    const msg=r.score>=90?['Excellent!','ممتاز! نطق واضح']:r.score>=75?['Very good','جيد جداً، انتبه للكلمات الملوّنة']:r.score>=50?['Good try','محاولة جيدة، استمع ثم أعد']:['Let\'s try again','استمع للأصل ببطء ثم حاول مرة أخرى'];
+    out.innerHTML=`<div class="pron"><div class="sc"><span class="num" style="color:${col}">${r.score}%</span><span class="msg">${msg[0]}<small dir="rtl">${msg[1]}</small></span></div>
+      <div class="ws">${r.words.map(x=>`<span class="w-${x.s}">${esc(x.w)}</span>`).join(' ')}</div><div class="heard">I heard: “${esc(r.heard)}”</div></div>`;
+    after&&after(r);
+  }catch(e){btn.classList.remove('on');btn.innerHTML=old;
+    const m=e.message==='offline'?['This check needs internet.','فحص النطق يحتاج اتصالاً بالإنترنت.']:e.message==='nosr'?['Your browser cannot recognise speech. Use Chrome.','متصفحك لا يدعم التعرّف على الصوت. استعمل Chrome.']:e.message==='not-allowed'||e.message==='service-not-allowed'?['Please allow the microphone.','اسمح باستعمال الميكروفون.']:e.message==='no-speech'?['I didn\'t hear anything. Try again.','لم أسمع شيئاً. حاول مرة أخرى.']:e.message==='network'?['Connection problem. Try again.','مشكلة في الاتصال. حاول مرة أخرى.']:['Something went wrong ('+e.message+'). Try again.','حدث خطأ. حاول مرة أخرى.'];
+    out.innerHTML=`<div class="pron"><div class="msg">${esc(m[0])}<small dir="rtl">${m[1]}</small></div></div>`}
+}
+function renderWeak(){const miss=store.get('miss',{}),top=Object.entries(miss).sort((a,b)=>b[1]-a[1]).slice(0,12);
+  $('weakBox').innerHTML=top.length?`<div class="card"><h3 style="margin:0 0 4px;font-size:14px;color:var(--red)">Words to practise · <span class="ar">كلمات تحتاج تدريباً</span></h3><p class="sub" style="margin:0 0 8px">Words the checker missed most often. Tap to hear them.</p><div class="weak">${top.map(([w,c])=>`<button data-w="${esc(w)}">${esc(w)}<small>×${c}</small></button>`).join('')}</div></div>`:'';
+  $('weakBox').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(b.dataset.w);u.lang='en-US';if(voice)u.voice=voice;u.rate=0.75;speechSynthesis.speak(u)}catch(e){}})}
 
 /* ---------- DIARY ---------- */
 const PROMPTS=['Introduce yourself to a new client in one minute.','Explain what you do and who you help.','Describe your typical day from morning to night.','Tell me about a problem you solved recently.','What are your goals for the next six months?','Describe your city to someone who has never visited.','Talk about a mistake you made and what you learned.','Explain how automation can help a small business.','A client says your price is too high. Answer him.','What did you learn this week?','Describe your ideal workday in five years.','Tell the story of how you started your shop.'];
